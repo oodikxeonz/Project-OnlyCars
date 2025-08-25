@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Event extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'title',
+        'date',
+        'location',
+        'description',
+        'cover_image',
+    ];
+     protected $casts = [
+        'date' => 'date',
+    ];
+}
