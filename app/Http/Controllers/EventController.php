@@ -69,18 +69,18 @@ class EventController extends Controller
         'date' => 'required|date',
         'location' => 'required|string|max:255',
         'description' => 'nullable|string',
-        'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'cover_image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
     $data = $request->only(['title', 'date', 'location', 'description']);
 
-    if ($request->hasFile('image')) {
+    if ($request->hasFile('cover_image')) {
         // Hapus gambar lama jika ada
-        if ($event->image && \Storage::exists('public/' . $event->image)) {
-            \Storage::delete('public/' . $event->image);
+        if ($event->cover_image && \Storage::exists('public/' . $event->cover_image)) {
+            \Storage::delete('public/' . $event->cover_image);
         }
         // Simpan gambar baru
-        $data['image'] = $request->file('image')->store('events', 'public');
+        $data['cover_image'] = $request->file('cover_image')->store('events', 'public');
     }
 
     $event->update($data);

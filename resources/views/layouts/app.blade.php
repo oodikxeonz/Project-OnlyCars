@@ -5,6 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>@yield('title', 'OnlyCars')</title>
   @vite('resources/css/app.css')
+  <style>
+    /* custom scrollbar */
+::-webkit-scrollbar {
+  height: 10px; /* tinggi untuk horizontal scroll */
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937; /* abu-abu gelap */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to right, #22d3ee, #facc15); /* cyan → yellow */
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to right, #06b6d4, #eab308); /* lebih gelap pas hover */
+}
+
+</style>
 </head>
 <body class="bg-gradient-to-br from-gray-900 via-gray-950 to-black text-gray-100 font-sans">
 
@@ -95,3 +116,14 @@
   </style>
 </body>
 </html>
+<script>
+function scrollEvent(direction) {
+    const container = document.getElementById('event-scroll');
+    container.scrollBy({ left: direction * 320, behavior: 'smooth' });
+}
+function scrollMerch(direction) {
+    const container = document.getElementById('merch-scroll');
+    container.scrollBy({ left: direction * 320, behavior: 'smooth' });
+}
+</script>
+

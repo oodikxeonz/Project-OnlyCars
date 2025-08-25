@@ -48,13 +48,13 @@
 
     <!-- Gambar -->
     <label class="block mb-2 font-semibold text-gray-300">Gambar</label>
-    @if($event->image)
+    @if($event->cover_image)
         <div class="mb-3">
-            <img src="{{ asset('storage/' . $event->image) }}" alt="{{ $event->title }}" 
+            <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" 
                  class="w-40 rounded-lg shadow-md hover:scale-105 transition duration-300">
         </div>
     @endif
-    <input type="file" name="image" accept="image/*"
+    <input type="file" name="cover_image" accept="image/*"
         class="w-full mb-4 p-3 bg-gray-800 border border-gray-700 rounded-lg text-gray-200
                focus:ring-2 focus:ring-yellow-400 focus:outline-none transition">
 

@@ -44,15 +44,15 @@
 
             <!-- Gambar -->
             <div>
-                <label for="image_merch" class="block text-gray-300 font-semibold mb-2">Gambar</label>
-                <input type="file" name="image_merch" id="image_merch"
+                <label for="image" class="block text-gray-300 font-semibold mb-2">Gambar</label>
+                <input type="file" name="image" id="image"
                     class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-gray-200
                            focus:ring-2 focus:ring-cyan-400 focus:outline-none">
 
-                @if ($merchandise->image_merch)
+                @if ($merchandise->image)
                     <div class="mt-4">
                         <p class="text-sm text-gray-400 mb-2">Gambar saat ini:</p>
-                        <img src="{{ asset('storage/' . $merchandise->image_merch) }}" alt="Gambar Merchandise" 
+                        <img src="{{ asset('storage/' . $merchandise->image) }}" alt="Gambar Merchandise" 
                              class="h-40 rounded-lg shadow-md hover:scale-105 transition duration-300">
                     </div>
                 @endif

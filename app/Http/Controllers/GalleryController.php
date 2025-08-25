@@ -31,7 +31,7 @@ class GalleryController extends Controller
     {
         $request->validate([
             'title' => 'required|max:255',
-            'image' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         // Simpan file gambar
@@ -68,7 +68,7 @@ public function update(Request $request, $id)
     $request->validate([
         'title' => 'required|max:255',
         'description' => 'nullable|string|max:500',
-        'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+        'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
     $gallery->title = $request->title;

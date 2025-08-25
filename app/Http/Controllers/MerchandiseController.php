@@ -28,7 +28,7 @@ class MerchandiseController extends Controller
             'name'        => 'required|string|max:255',
             'price'       => 'required|numeric',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         $data = $request->only('name', 'price', 'description');
@@ -65,16 +65,16 @@ class MerchandiseController extends Controller
             'name'        => 'required|string|max:255',
             'price'       => 'required|numeric|min:0',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
             // Hapus gambar lama
-            if ($merchandise->image_merch) {
-                Storage::disk('public')->delete($merchandise->image_merch);
+            if ($merchandise->image) {
+                Storage::disk('public')->delete($merchandise->image);
             }
             $imagePath = $request->file('image')->store('merchandise', 'public');
-            $merchandise->image_merch = $imagePath;
+            $merchandise->image = $imagePath;
         }
 
         $merchandise->name = $request->name;
@@ -91,8 +91,8 @@ class MerchandiseController extends Controller
         $merchandise = Merchandise::findOrFail($id);
 
         // Hapus gambar jika ada
-        if ($merchandise->image_merch) {
-            Storage::disk('public')->delete($merchandise->image_merch);
+        if ($merchandise->image) {
+            Storage::disk('public')->delete($merchandise->image);
         }
 
         $merchandise->delete();
